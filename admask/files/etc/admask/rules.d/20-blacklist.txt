@@ -1,114 +1,481 @@
-! AdMask 自定义阻断名单 (威胁情报)
+! AdMask 黑名单（个人使用）
 ! 修改请通过 LuCI 界面 → 黑白名单，或手动编辑本文件
 !
-! 语法：||domain^ 表示阻断该域名及其所有子域
-!      ||domain/path^ 表示只阻断特定路径
+! 语法：||domain^ 表示拦截该域名及其所有子域
+!      ||domain/path^ 表示只拦截特定路径
 !
-! ⚠️ 自定义阻断名单的优先级最高，可覆盖订阅源的规则。
-! ⚠️ 本地阻断名单不能覆盖订阅白名单（urlfilter 设计如此）
+! ⚠️ 本地黑名单可以覆盖订阅黑名单
+! ⚠️ 本地黑名单不能覆盖订阅白名单（urlfilter 设计如此）
 !
-! 修改后需重启 AdMask 生效
-!
-! ⚠️ 本文件不预置任何具体网站规则。
-!    请根据你的实际安全需求，将下面的占位符替换为需要阻断的威胁域名。
-!    请勿添加针对特定合法经营者的拦截规则——这可能违反
-!    《网络反不正当竞争暂行规定》第十七条等相关法规。
+! 修改后需重启 AdMask
 
 ! ============================================================
-! 恶意推广与黑产分发 (Malvertising)
+! 国内视频广告
 ! ============================================================
-! 用途：阻断未在情报库中覆盖的恶意弹窗、欺诈性推广链接
-! 示例：
-! ||ad-server.example^
-! ||malicious-promo.example^
-!
-! 占位符：
-! ||generic-ad-server.example^
-! ||malicious-ad-network.example^
+! ---- 爱奇艺 ----
+||cupid.iqiyi.com^
+||t7z.cupid.iqiyi.com^
+||ad.iqiyi.com^
+||afp.iqiyi.com^
+||c.uaa.iqiyi.com^
+||t7z.cupid.iqiyi.com^
+||ad.m.iqiyi.com^
+||cupid.iqiyi.com^
+||api.cupid.iqiyi.com^
+||pdata.video.qiyi.com^
+||msg.71.am^
+||afp.iqiyi.com^
+||adserve.phncdn.com^
+||t7z.cupid.iqiyi.com^
+||api.iqiyi.com/ad^
+||policy.video.iqiyi.com^
+||qyclient.iqiyi.com^
+||iqiyi.com/videos/other/
+||71edge.com/videos/other/
+||gxycwy.cn/videos/other/
+
+! ---- 优酷 ----
+||ad.youku.com^
+||ad.m.youku.com^
+||valf.atm.youku.com^
+||atm.youku.com^
+||yk-ssp.ad.youku.com^
+||acs.youku.com^
+||ad.api.3g.youku.com^
+||ad.api.mobile.youku.com^
+||ad.mobile.youku.com^
+||cupid.youku.com^
+
+! ---- 腾讯视频 ----
+||ad.qq.com^
+||ad.video.qq.com^
+||adslvseed.qq.com^
+||vad.qpic.cn^
+||l.qq.com/video/^
+||ad.l.qq.com^
+||ad.m.video.qq.com^
+||vv.video.qq.com/ad^
+||v.qq.com/ad^
+||api.video.qq.com/ad^
+
+! ---- 芒果 TV ----
+||ad.mango.tv^
+||ad.mgtv.com^
+||da.mgtv.com^
+||pcweb.api.mgtv.com/v1/ad^
+||ads.api.mgtv.com^
+||mgtv.com/api/ad^
+
+! ---- B 站 ----
+||ad.bilibili.com^
+||cm.bilibili.com^
+||api.bilibili.com/x/v2/ad^
+||data.bilibili.com^
+||ad-api.bilibili.com^
+||api.live.bilibili.com/ad^
+||innov.bilibili.com^
+
+! ---- 搜狐视频 ----
+||m.tv.sohu.com/upload/template/ad^
+||ad.m.sohu.com^
+||api.tv.sohu.com/ad^
+||ad.vod.sohu.com^
+
+! ---- 乐视 ----
+||ad.letv.com^
+||api.letv.com/ad^
+||ad.le.com^
+||c.ad.le.com^
+
+! ---- PPTV ----
+||ad.pptv.com^
+||adv.pptv.com^
+||api.pptv.com/ad^
+
+! ---- 其他国内视频 ----
+||ad.acfun.cn^
+||api.acfun.cn/ad^
+||ad.miao.tv^
+||ad.tudou.com^
 
 ! ============================================================
-! 隐私追踪与用户画像探测 (Tracking & Fingerprinting)
+! 广告联盟 / 投放商（国内）
 ! ============================================================
-! 用途：阻断窃取家庭隐私、进行跨站追踪的埋点和分析脚本
-! 示例：
-! ||analytics.example^
-! ||fingerprint.example^
-!
-! 占位符：
-! ||analytics-provider.example^
-! ||tracking-service.example^
+! ---- 通用广告联盟 ----
+||umeng.com^
+||umengcloud.com^
+||cnzz.com^
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||admaster.com.cn^
+||v.admaster.com.cn^
+||79t2.admaster.com.cn^
+||397c0.admaster.com.cn^
+||mediav.com^
+||adchina.com^
+||allyes.com^
+||allyesad.com^
+||adx.com.cn^
+||adsame.com^
+||tanx.com^
+||alimama.com^
+||cpro.baidu.com^
+||pos.baidu.com^
+||eduad.baidu.com^
+||cpro.baidustatic.com^
+||mobads.baidu.com^
+||mobads-logs.baidu.com^
+||union.baidu.com^
+||usp1.baidu.com^
+||usp2.baidu.com^
+
+! ---- 腾讯广告 ----
+||e.qq.com^
+||ad.qq.com^
+||adsview.qq.com^
+||e.3g.qq.com^
+||adsview.3g.qq.com^
+||gdt.qq.com^
+||ad.tencent.com^
+||admind.tencent.com^
+||pingjs.qq.com^
+
+! ---- 阿里广告 ----
+||atanx.alicdn.com^
+||atanx.alicdn.com^
+||atanx2.alicdn.com^
+||simba.m.taobao.com^
+||simba.taobao.com^
+||adash.m.taobao.com^
+||adashbc.m.taobao.com^
+||adashx.m.taobao.com^
+||adashx4yt.m.taobao.com^
+||adashxgc.taobao.com^
+||acs.m.taobao.com^
+||acs.wapa.taobao.com^
+||as.alipayobjects.com^
+
+! ---- 字节跳动广告 ----
+||gator.volces.com^
+||volces.com/gator^
+||ad.toutiao.com^
+||ad.toutiao.com^
+||ads.toutiao.com^
+||ad.bytedance.com^
+||ad.bytedance.net^
+||log-api.toutiao.com^
+||log.snssdk.com^
+||log-api.snssdk.com^
+||mon.snssdk.com^
+||mcs.snssdk.com^
+||is.snssdk.com^
+||ad.pangle.io^
+||ad.pangle.cn^
+
+! ---- 京东广告 ----
+||ad.jd.com^
+||adservice.jd.com^
+||adx.jd.com^
+||csc.jd.com^
+||ximg.jd.com^
+
+! ---- 新浪广告 ----
+||sax.sina.com.cn^
+||saxn.sina.com.cn^
+||saxs.sina.com.cn^
+||saxm.sina.com.cn^
+||sinaads.sina.com.cn^
+||sax.sina.cn^
+||ad.sina.com.cn^
+||dmp.sina.cn^
+
+! ---- 网易广告 ----
+||analytics.163.com^
+||iad.g.163.com^
+||iadmat.nosdn.127.net^
+||iad.g.163.com^
+||ad.163.com^
+||u.163.com^
+
+! ---- 搜狐广告 ----
+||ad.doubleclick.sohu.com^
+||ad.sohu.com^
+||atanx.sohu.com^
+||log.sohu.com^
+
+! ---- 凤凰广告 ----
+||ad.ifeng.com^
+||adm.ifeng.com^
+||ads.ifeng.com^
+
+! ---- 其他国内广告联盟 ----
+||adview.cn^
+||adview.com^
+||adviewglobal.com^
+||domob.cn^
+||domob.com.cn^
+||adwo.com^
+||adwo.cn^
+||winad.com^
+||waps.cn^
+||youmi.net^
+||youmi.com^
+||mobclix.com^
+||adwo.com^
 
 ! ============================================================
-! 恶意素材分发网络 (Malicious CDN)
+! 广告投放商（国际）
 ! ============================================================
-! 用途：阻断专门托管恶意脚本、钓鱼页面静态资源的 CDN
-! 示例：
-! ||ad-cdn.example^
-!
-! 占位符：
-! ||malicious-cdn-a.example^
-! ||malicious-cdn-b.example^
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||google-analytics.com^
+||googletagmanager.com^
+||googletagservices.com^
+||adnxs.com^
+||adsrvr.org^
+||criteo.com^
+||criteo.net^
+||outbrain.com^
+||taboola.com^
+||pubmatic.com^
+||rubiconproject.com^
+||openx.net^
+||sharethrough.com^
+||smartadserver.com^
+||casalemedia.com^
+||teads.tv^
+||yieldmo.com^
+||amazon-adsystem.com^
+||scorecardresearch.com^
+||quantserve.com^
+||moatads.com^
+||adcolony.com^
+||applovin.com^
+||unityads.unity3d.com^
+||chartboost.com^
+||vungle.com^
+||inmobi.com^
+||mopub.com^
+||ironsrc.com^
+||supersonicads.com^
+||tapjoy.com^
+||adjust.com^
+||appsflyer.com^
+||branch.io^
+||kochava.com^
+||mixpanel.com^
+||amplitude.com^
+||segment.io^
+||segment.com^
 
 ! ============================================================
-! IoT 设备广告劫持与恶意弹窗 (Smart TV & Box)
+! 追踪 / 统计 / 埋点
 ! ============================================================
-! 用途：阻断智能电视、智能音箱、电视盒子的开机强制广告、系统级弹窗
-! 示例：
-! ||tv-ad.example^
-! ||tv-market-ad.example^
-!
-! 占位符：
-! ||tv-device-ad.example^
-! ||tv-market.example^
+! ---- 国内 ----
+||pos.baidu.com^
+||hm.baidu.com^
+||tongji.baidu.com^
+||cnzz.com^
+||umeng.com^
+||umengcloud.com^
+||umtrack.com^
+||talkingdata.com^
+||talkingdata.net^
+||growingio.com^
+||sensorsdata.cn^
+||zhugeio.com^
+||mc.yandex.ru^
+||ads.zhihu.com^
+||ad.weibo.com^
+||log.sina.cn^
+||beacon.sina.com.cn^
+||mdata.163.com^
+||w.163.com^
+
+! ---- 国际 ----
+||google-analytics.com^
+||googletagmanager.com^
+||segment.io^
+||segment.com^
+||mixpanel.com^
+||amplitude.com^
+||heap.io^
+||fullstory.com^
+||hotjar.com^
+||mouseflow.com^
+||crazyegg.com^
+||optimizely.com^
+||vwo.com^
+||quantserve.com^
+||scorecardresearch.com^
+||comscore.com^
+||nielsen.com^
+||newrelic.com^
+||bugsnag.com^
+||sentry.io^
+||rollbar.com^
 
 ! ============================================================
-! 高风险广告联盟与黑产分发 (Ad Exchanges)
+! 广告 CDN
 ! ============================================================
-! 用途：阻断常见的高风险 DSP、SSP 以及诈骗推广联盟的域名
-! 示例：
-! ||ad-exchange.example^
-! ||ad-ssp.example^
-!
-! 占位符：
-! ||ad-exchange-a.example^
-! ||ad-ssp-b.example^
+||buyihao.com^
+||d58.la^
+||tiodata.com^
+||bihaipack.com^
+||zpxw.vip^
+||jgshwx.com^
+||ymaterials.cn^
+||aisouk.cn^
+||v.admaster.com.cn^
+||adcdn.cn^
+||adcdn.com^
+||adsp.xin^
+||admob.com^
+||adservice.google.com^
+||pagead2.googlesyndication.com^
+||tpc.googlesyndication.com^
+||securepubads.g.doubleclick.net^
+||pubads.g.doubleclick.net^
+||stats.g.doubleclick.net^
 
 ! ============================================================
-! 网页信息流诱导与欺诈链接 (Deceptive Content)
+! 智能电视 / 电视盒子广告
 ! ============================================================
-! 用途：阻断内容平台中伪装成新闻、按钮的诱导点击及欺诈广告位
-! 示例：
-! ||content-site.example/deceptive-api^
-!
-! 占位符：
-! ||content-platform.example/ad-slot^
-! ||content-platform.example/promotion^
+! ---- 小米电视 ----
+||package.box.xiaomi.com^
+||ad.mi.com^
+||ad.xiaomi.com^
+||ad1.xiaomi.com^
+||o2o.api.xiaomi.com^
+||pandora.mi.com^
+||pandora.xiaomi.com^
+||data.mistat.xiaomi.com^
+||tracking.miui.com^
+||img.cdn.mvideo.xiaomi.com^
+||market.mi-img.com^
+||ad.miui.com^
+
+! ---- 华为电视 ----
+||hwad.hicloud.com^
+||ad.hicloud.com^
+
+! ---- 创维 / 酷开 ----
+||ads.coocaa.com^
+||ad.coocaa.com^
+
+! ---- 天猫魔盒 ----
+||ad.tmall.com^
+||acs.tmall.com^
+||adash.m.taobao.com^
+
+! ---- 银河互联网电视 ----
+||auth.api.gitv.tv^
+||appstore.ptmi.gitv.tv^
+||gamecenter.ptmi.gitv.tv^
+||ad.gitv.tv^
+||ads.gitv.tv^
+
+! ---- 其他电视广告 ----
+||ad.tv.icntvcdn.com^
+||ads.icntvcdn.com^
+||api.icntvads.com^
 
 ! ============================================================
-! 低俗/博彩类弹窗与重定向接口 (Adult & Gambling)
+! 移动 App 广告 SDK
 ! ============================================================
-! 用途：阻断小说、漫画、游戏站中的涉黄、涉赌弹窗及非法重定向接口
-! 示例：
-! ||novel-site.example/popup-api^
-!
-! 占位符：
-! ||novel-site-a.example/ad^
-! ||comic-site-b.example/popup^
+||umeng.com^
+||umengcloud.com^
+||umeng.co^
+||umengcloud.com^
+||adview.cn^
+||adview.com^
+||domob.cn^
+||domob.com.cn^
+||adwo.com^
+||adwo.cn^
+||youmi.net^
+||youmi.com^
+||vungle.com^
+||chartboost.com^
+||inmobi.com^
+||mopub.com^
+||ironsrc.com^
+||supersonicads.com^
+||tapjoy.com^
+||applovin.com^
+||adcolony.com^
+||unityads.unity3d.com^
+||bytedance.com/gromore^
+||pangolin-sdk-toutiao.com^
+||pangle.io^
 
 ! ============================================================
-! 设备与软件过度采集 / 遥测后门 (Telemetry)
+! 驱动之家 / 站长之家（原条目）
 ! ============================================================
-! 用途：阻断未经授权的设备信息回传、软件后台遥测
-! 示例：
-! ||telemetry.example^
-!
-! 占位符：
-! ||vendor-telemetry.example^
-! ||software-telemetry.example^
+||pcgg.qiumibao.com^
+||t5i0pb.cn^
 
 ! ============================================================
-! 自定义安全阻断
+! 直播吧 / 小说 / 漫画 / 游戏
 ! ============================================================
-! 在此处添加你自己的阻断规则，格式：||domain^ 或 ||domain/path^
-!
-! ||your-custom-block.example^
+||m.x23us.com/wap/ajax.js^
+||m.x23us.com/wap/read.js^
+||m.quduwv.com/17mb/script/wap*
+||m.quduwv.com/yukeqwer
+||ja1.gamersky.com^
+||ja2.gamersky.com^
+||iek.jiekc.com^
+||og.ylxxf.top^
+||vip.51hyper.com^
+
+! ============================================================
+! 字节跳动广告投放
+! ============================================================
+||gator.volces.com^
+||volces.com/gator^
+||ad.toutiao.com^
+
+! ============================================================
+! 联想电脑管家遥测
+! ============================================================
+||osfsr.lenovomm.com^
+||ldc.lenovo.com.cn^
+||ue.lenovomm.cn^
+
+! ============================================================
+! 搜狗输入法推广
+! ============================================================
+||get.sogou.com/q^
+||info.pinyin.sogou.com^
+||ping.pinyin.sogou.com^
+
+! ============================================================
+! 其他常见广告 / 推广
+! ============================================================
+! ---- 弹窗 / 推送 ----
+||push.zhangyue.com^
+||push.myzaker.com^
+||api.myzaker.com/push^
+||push.wps.cn^
+||push.kingsoft.com^
+
+! ---- 应用商店推广 ----
+||market.mi-img.com^
+||market.xiaomi.com^
+||app.mi.com/promote^
+||appstore.huawei.com/promote^
+||app.mi.com/ad^
+
+! ---- 其他 ----
+||txkf.3g.qq.com^
+||v.gdt.qq.com^
+||pingma.qq.com^
+||pingjs.qq.com^
+||tracking.miui.com^
+||data.mistat.xiaomi.com^
+||ad.duomi.com^
+||ad.duomiyy.com^
+||ad.qingting.fm^
+||adm.qingting.fm^

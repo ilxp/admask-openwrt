@@ -1,4 +1,4 @@
-! AdMask 自定义规则 —— 元素隐藏 + Scriptlet + 自定义 JS
+! AdMask 自定义规则（个人使用）—— 元素隐藏 + Scriptlet + 自定义 JS
 !
 ! 语法：
 !   domain##selector                        元素隐藏（CSS）
@@ -8,109 +8,508 @@
 !   domain#%#custom:<js>                    自定义 JS（多行用 <<< >>>）
 !
 ! ⚠️ 需重启 AdMask
-!
-! ⚠️ 本文件不预置任何具体网站规则。
-!    请根据你的实际需求，将下面的占位符替换为需要处理的域名和选择器。
-!    请勿添加针对特定经营者的规则——这可能违反相关法规。
 
 ! ============================================================
-! 视频站 —— 元素隐藏
+! 国内视频站（物理删除浮层，对抗反广告检测）
 ! ============================================================
-! 用途：隐藏视频播放页的广告横幅、弹窗、推荐位
-! 示例：
-! video-site.example##.ad-banner
-! video-site.example##.popup-ad
-!
-! 占位符：
-! your-video-site.example##.ad-container
-! your-video-site.example##.popup-overlay
+
+! ---- 爱奇艺 ----
+iqiyi.com##.cupid-dialog
+www.iqiyi.com##div[data-ai-entity="hot-content-new-popup"]
+www.iqiyi.com##div[data-popup-overlay="true"]
+iqiyi.com##+js(remove-video-ad-overlay, .qy-player-ad-mask, .qy-player-ad-overlay, .cupid-ad, .iqp-ad, .cupid-dialog)
+iqiyi.com##div[class^="cupid-"]
+iqiyi.com#%#//scriptlet('set-constant', 'Q.PageInfo.adCount', '0')
+
+! ---- 优酷 ----
+youku.com##+js(remove-video-ad-overlay, .h5-ext-layer, .youku-ad-overlay, .youku-ad, .ad-float-layer, .h5-ext-ad)
+youku.com#%#//scriptlet('set-constant', 'YKU.ads.enabled', 'false')
+
+! ---- 腾讯视频 ----
+v.qq.com##+js(remove-video-ad-overlay, .txp_ad_overlay, .txp_ad_mask, .txp_ad, .player_ad, .mod_ad, .vip_ad)
+v.qq.com#%#//scriptlet('set-constant', 'TXP.adEnabled', 'false')
+! 将腾讯视频的广告加速到 16 倍，几秒钟播完
+v.qq.com##+js(skip-video-ad, speed, 16)
+
+! ---- B 站 ----
+bilibili.com##+js(remove-video-ad-overlay, .bpx-player-ad-overlay, .bpx-player-ad-mask, [class*="bpx-player-ad-"])
+bilibili.com##.ad-report
+bilibili.com##.video-page-card-small
+bilibili.com#%#//scriptlet('remove-class', 'ad-floor-exp', 'body')
+bilibili.com##.bili-video-card__info--ad
+bilibili.com##.video-card-ad-small
+bilibili.com##.ad-floor-cover
+bilibili.com##.slide-ad-exp
+bilibili.com##.pop-live-small-mode
+bilibili.com##.bili-header__banner__ad
+live.bilibili.com##+js(remove-video-ad-overlay, .advertisement, .ad-floor, .gift-panel-ad)
+
+! ---- 芒果 TV ----
+mgtv.com##+js(remove-video-ad-overlay, .mg-player-ad, .mg-ad-container, .mg-ad, .lottery_dialog, .ad-float)
+mgtv.com#%#//scriptlet('set-constant', 'MGTV.ad.enabled', 'false')
+
+! ---- 搜狐视频 ----
+tv.sohu.com##+js(remove-video-ad-overlay, .x-ad, .ad-video, .player-ad, .float-ad)
+
+! ---- 乐视 ----
+letv.com##+js(remove-video-ad-overlay, .ad-live, .ad-content, .player-ad)
+
+! ---- PPTV ----
+pptv.com##+js(remove-video-ad-overlay, .ad-player, .pp-ad)
+
+! ---- A 站 ----
+acfun.cn##+js(remove-video-ad-overlay, .ad-container, .article-ad)
+
+! ---- 斗鱼 ----
+douyu.com##+js(remove-video-ad-overlay, .LotteryContainer, .UPlayerLotteryEnter-giftImg, .advertisement, .ad-container)
+douyu.com##.is-baodeng.is-active.UPlayerLotteryEnter
+douyu.com##.PaladinWeek-toast
+douyu.com##.closeBg-998534
+
+! ---- 虎牙 ----
+huya.com##+js(remove-video-ad-overlay, .ad-wrap, .ad-component, .player-ad)
+
+! ---- 直播吧 ----
+zhibo8.cc##.ad_box_250
+zhibo8.cc###popautoapp
+
+! ---- 快手网页版 ----
+kuaishou.com##.ad-card
+
+! ---- YouTube（浮层移除 + 跳过按钮点击） ----
+youtube.com##+js(remove-video-ad-overlay, .ytp-ad-overlay-container, .ytp-ad-overlay-slot, .ytp-ad-text-overlay, .ytp-ad-image-overlay, .ytp-ad-player-overlay)
+youtube.com###masthead-ad
+youtube.com##.video-ads
+youtube.com##.ytp-ad-module
+youtube.com#%#//scriptlet('set-constant', 'ytInitialPlayerResponse.playerAds', 'null')
+youtube.com#%#//scriptlet('set-constant', 'ytInitialPlayerResponse.adPlacements', 'null')
+youtube.com#%#//scriptlet('remove-class', 'ad-showing', 'html')
+youtube.com#%#//scriptlet('remove-class', 'ad-interrupting', 'html')
+youtube.com###player-ads
+youtube.com##ytd-promoted-sparkles-web-renderer
+youtube.com##ytd-display-ad-renderer
+youtube.com##ytd-promoted-video-renderer
+youtube.com##ytd-in-feed-ad-layout-renderer
+youtube.com##ytd-ad-slot-renderer
+youtube.com##ytm-promoted-sparkles-web-renderer
+youtube.com##.ytd-banner-promo-renderer
+
+! YouTube 广告加速跳过（针对服务端拼接无法删元素的广告）
+youtube.com#%#custom:<<<
+(function(){
+  setInterval(function(){
+    var skipBtn = document.querySelector('.ytp-ad-skip-button, .ytp-skip-ad-button');
+    if (skipBtn) skipBtn.click();
+    var adVideo = document.querySelector('.ad-showing video');
+    if (adVideo) {
+      adVideo.currentTime = adVideo.duration || 9999;
+    }
+  }, 300);
+})();
+>>>
+
 
 ! ============================================================
-! 视频站 —— Scriptlet
+! 社交 / 搜索 / 内容
 ! ============================================================
-! 用途：通过 Scriptlet 禁用播放器的广告检测或广告标志位
-! 示例：
-! video-site.example#%#//scriptlet('set-constant', 'PLAYER.adEnabled', 'false')
-!
-! 占位符：
-! your-video-site.example#%#//scriptlet('set-constant', 'PLAYER.adEnabled', 'false')
-! your-video-site.example#%#//scriptlet('remove-class', 'ad-active', 'body')
+
+! ---- 知乎 ----
+zhihu.com##.AdblockBanner
+zhihu.com##.Pc-card.AdItem
+zhihu.com#%#//scriptlet('remove-class', 'Modal-wrapper--transparent', 'body')
+zhihu.com##.TopstoryItem--advertCard
+zhihu.com##.KfeCollection-AdvertCard
+zhihu.com##.Reward
+zhihu.com##.AdvertImg
+zhihu.com##.HotItemAd
+zhihu.com##div[data-za-detail-view-path-module="Ad"]
+
+! ---- 微博 ----
+weibo.com##.WB_feed_ad
+weibo.com##.card-wrap[data-ad]
+weibo.com#%#//scriptlet('remove-attr', 'data-ad', '.card-wrap')
+weibo.com##.WB_feed_recommend
+weibo.com##.wb_ad
+weibo.com##.W_gif_ad
+weibo.com##.wb-ad
+weibo.com##.card9
+weibo.com##.UG_slider_wrap
+
+! ---- 百度（CSS 隐藏 + 动态 Canvas 拦截） ----
+baidu.com##.ec_ad_results
+baidu.com##.result-op[data-click*="ad"]
+baidu.com#%#//scriptlet('remove-attr', 'data-click', '.result-op')
+baidu.com##.c-container[data-tuiguang]
+baidu.com##[data-click*="ad"]
+baidu.com##div[class="center-content"]
+baidu.com###index-box
+baidu.com##div[class="baiduappcall-wrap"]
+baidu.com###header > div:nth-child(7) > div
+baidu.com##.index-banner.square-banner-icon
+baidu.com###index-card > div.blank-frame
+
+! 百度搜索动态广告防抖清理
+baidu.com#%#custom:<<<
+(function(){
+  var timer = null;
+  var obs = new MutationObserver(function(){
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(function(){
+      document.querySelectorAll('script[id="ecomScript"]').forEach(function(s){ s.remove(); });
+      document.querySelectorAll('[id$="_canvas"]').forEach(function(e){
+        if (/^m\d+_canvas$/.test(e.id)) e.style.display = 'none';
+      });
+      document.querySelectorAll('[id^="00"]').forEach(function(e){
+        if (/^\d+$/.test(e.id)) e.style.display = 'none';
+      });
+    }, 500);
+  });
+  obs.observe(document.documentElement, {childList: true, subtree: true});
+})();
+>>>
+
+! ---- 百度文库 ----
+wk.baidu.com##div[class="bottom-bar-global"]
+
+! ---- 百度贴吧 ----
+tieba.baidu.com##.showBar
+tieba.baidu.com###fixed_bar
+tieba.baidu.com###pb_adbanner
+tieba.baidu.com###plat_recom_carousel
+tieba.com##.carousel_item_img
+tieba.baidu.com##.j_click_ad
+tieba.baidu.com##.ad_banner
+tieba.baidu.com##.recommend_list_ad
+
+! ---- 网易 ----
+163.com##div[class^="mod_index_ad"]
+163.com##div[class^="mod_r_ad"]
+163.com##div[class^="hp_textlink_ad"]
+163.com##div[class^="mod_ad_text"]
+163.com##div[class^="head_ad"]
+163.com##[class="yc_ft"]
+163.com##.mod_top_ad
+163.com##.ad-wrap
+163.com##[class*="_ad_"]
+news.163.com##.post_ad
+news.163.com##.ad_content
+
+! ---- 新浪 ----
+sina.com.cn##.ad
+sina.com.cn##.ad-content
+sina.com.cn##.ad-wrapper
+news.sina.com.cn##.ad-content
+news.sina.com.cn##.ad-item
+
+! ---- 豆瓣 ----
+douban.com##.ad
+douban.com##.ad-float
+douban.com##.ad_float
+douban.com##.recommend-ad
+
+! ---- 小红书 ----
+xiaohongshu.com##.ad-container
+xiaohongshu.com##.note-item[data-ad]
+xiaohongshu.com#%#//scriptlet('remove-attr', 'data-ad', '.note-item')
+
+! ---- 抖音网页版 ----
+douyin.com##+js(remove-video-ad-overlay, .ad-card, .video-card-ad)
+
+! ---- Twitter / X ----
+twitter.com##[data-testid="placementTracking"]
+twitter.com##[data-testid="trend"]
+twitter.com#%#//scriptlet('set-constant', 'twttr.adExperiment', 'false')
+x.com##[data-testid="placementTracking"]
+
+! ---- Facebook ----
+facebook.com##[data-pagelet^="FeedUnit_"]:has([aria-label*="Sponsored"])
+facebook.com##[data-pagelet="RightRail"]
+facebook.com##div[role="complementary"] [role="article"]
+
 
 ! ============================================================
-! 社交 / 内容平台 —— 元素隐藏
+! 技术 / 论坛
 ! ============================================================
-! 用途：隐藏信息流广告、推荐卡片、推广横幅
-! 示例：
-! social-platform.example##.ad-feed-item
-! social-platform.example##.sponsored-post
-!
-! 占位符：
-! your-social-site.example##.ad-feed-item
-! your-content-site.example##.sponsored-card
+
+! ---- 驱动之家 ----
+mydrivers.com##[class="GC_box"]
+mydrivers.com##[class="baidu"]
+mydrivers.com##[class="taobao_add"]
+mydrivers.com##[id="taboola-below-article-thumbnails"]
+mydrivers.com##[style^="width:1300px;"]
+mydrivers.com##[style^="width:1100px;"]
+mydrivers.com##[style^="width:580px;"]
+mydrivers.com##[style^="width:728px;"]
+mydrivers.com##[width="843"]
+mydrivers.com##[width^="1000"]
+mydrivers.com##[style^="padding-top:5px;"]
+m.mydrivers.com##div[style="padding:0px 0px 0px 0px;text-align:center;"]
+
+mydrivers.com#%#custom:<<<
+(function(){
+  document.querySelectorAll('[style*="padding:0px 0px 0px 0px"]').forEach(function(e){ e.style.display = 'none'; });
+  document.querySelectorAll('[id^="mynews"]').forEach(function(e){ e.style.display = 'none'; });
+  document.querySelectorAll('[style*="display:block"]').forEach(function(e){
+    if (e.getAttribute('style') && e.getAttribute('style').indexOf('!important') >= 0) {
+      e.style.setProperty('display', 'none', 'important');
+    }
+  });
+})();
+>>>
+
+! ---- 站长之家 ----
+chinaz.com##[id="topTxt"]
+chinaz.com##[id="loc"]
+chinaz.com##[id="bottomImg"]
+chinaz.com##[class="advert"]
+chinaz.com##[class="adtext"]
+chinaz.com##[class="recommendsoft"]
+chinaz.com##[class="banner banner-leaderboard"]
+chinaz.com##[class="plate-layout img_wrap_l goTop"]
+chinaz.com##[class="fr fz14"]
+chinaz.com##[style="margin-bottom:0px;"]
+chinaz.com##[class="Wrapper pt20"]
+chinaz.com##[class^="adbox"]
+chinaz.com##[class^="mb20"]
+chinaz.com##[class^="txtAdBox"]
+chinaz.com##[id^="side-media"]
+chinaz.com##[id^="ad_"]
+chinaz.com##[id^="content-media"]
+chinaz.com##[style="text-align:center"]
+
+! ---- 恩山 ----
+right.com.cn##.a_t
+right.com.cn##div#diy1.area
+right.com.cn##div.a_p
+right.com.cn##div.a_pr
+right.com.cn##DIV.column.frame-1-c
+right.com.cn##div.wp.a_f
+right.com.cn##div.a_cn
+right.com.cn##.a_mu
+right.com.cn##.a_pt
+right.com.cn##.a_pb
+right.com.cn##div.wp.a_h
+right.com.cn##img[src^="static/image/common/logo2.gif"]
+www.right.com.cn###boardlogo
+
+! ---- 威锋 ----
+bbs.feng.com##DIV[class="wrap"]
+bbs.feng.com##[class^="a_pt"]
+
+! ---- v2ex ----
+v2ex.com###Rightbar > DIV.box:nth-child(4)
+v2ex.com###Rightbar > DIV.box:nth-child(6)
+v2ex.com###Rightbar > DIV.sep20:nth-child(5)
+v2ex.com###Rightbar > DIV.sep20:nth-child(3)
+v2ex.com###Wrapper > DIV.content > DIV.box:last-child
+
+! ---- 远景论坛 (修复大写语法) ----
+bbs.pcbeta.com#%#custom:<<<
+(function(){
+  document.querySelectorAll('[style*="height:171px"]').forEach(function(e){
+    e.style.height = '0px';
+    e.style.padding = '0px';
+    e.style.overflow = 'hidden';
+  });
+})();
+>>>
+
+! ---- 蓝点网 ----
+landiannews.com##section[class="ad"]
+landiannews.com##div[class="NOTICE"]
+landiannews.com##div[id^="metaslider_container"]
+landiannews.com##ins[class="adsbygoogle"]
+landiannews.com##section[id^="metaslider_widget"]
+landiannews.com##div[class="slider-wrapper theme-default"]
+landiannews.com##section[id^="custom_html"]
+landiannews.com##section[id^="media_image"]
+
+! ---- 殁漂遥 ----
+mpyit.com###sidebar > div > div[class="box"]
+
+! ---- 91wii ----
+91wii.com##img[id^="img_"]
+91wii.com##div[class^="a_"]
+91wii.com##[style^="display:inline-block;"]
+
+! ---- 简书 ----
+jianshu.com###web-note-ad-fixed
+jianshu.com###web-note-ad-1
+jianshu.com##div[class="recommended-author-wrap"]
+jianshu.com###recommended-notes
+
+! ---- 果壳 ----
+guokr.com##.ad
+guokr.com##.ad-item
+
+! ---- CSDN ----
+csdn.net##.ad-wrap
+csdn.net##.toolbar-advert
+csdn.net##.recommend-box
+csdn.net##.blog-top-banner
+csdn.net##.pipeline-ad
+blog.csdn.net##.recommend-box
+
+! ---- 掘金 ----
+juejin.cn##.ad-banner
+juejin.cn##.banner-ad
+juejin.cn##.advert
+
+! ---- 开源中国 ----
+oschina.net##.ad
+oschina.net##.osc-ad
+
+! ---- 51CTO ----
+51cto.com##.ad
+51cto.com##.ad-banner
+
+! ---- 博客园 ----
+cnblogs.com##.c_ad
+cnblogs.com##.c_ad_block
+cnblogs.com###blog_post_ad
+
 
 ! ============================================================
-! 社交 / 内容平台 —— Scriptlet
+! 游戏 / 资源站 / 小说
 ! ============================================================
-! 用途：移除广告相关的 class、属性，或阻止广告弹窗
-! 示例：
-! social-platform.example#%#//scriptlet('remove-class', 'ad-visible', 'body')
-! social-platform.example#%#//scriptlet('remove-attr', 'data-ad', '.card')
-!
-! 占位符：
-! your-social-site.example#%#//scriptlet('remove-class', 'ad-visible', 'body')
-! your-content-site.example#%#//scriptlet('remove-attr', 'data-ad', '.post')
+
+! ---- 游民星空 ----
+gamersky.com##div[class="ad_r"]
+gamersky.com##div[class="MidR_ad"]
+gamersky.com##.ad-top
+gamersky.com##.ad-popup
+
+! ---- 游侠游戏论坛 ----
+game.ali213.net###wp > div:nth-of-type(1)
+game.ali213.net###hd_ad
+
+! ---- 3DM ----
+3dmgame.com##.ad
+3dmgame.com##.ad-content
+3dmgame.com##.ad-banner
+
+! ---- 5173 ----
+5173.com##body > .top
+5173.com##.gg_130 > .close_btn
+5173.com###ggFloat > .inner
+5173.com##.gt-wrapimg-signin
+
+! ---- BT 之家 ----
+btbtt.co##.wrapper_bg_c.hidden-xs
+btbtt.co###wrapper_right_bg
+btbtt.co###wrapper_left_bg
+btbtt.co###wrapper2 > DIV.width:nth-child(2) > DIV.error
+btbtt.biz##[class="width imgs_1"]
+btbtt.biz###wrapper_left_bg
+btbtt.biz###wrapper_right_bg
+
+! ---- 天天美剧 ----
+ttmeiju.me##DIV:nth-child(2) > P > A > IMG
+ttmeiju.me###footer > DIV:first-child > P > IMG
+
+! ---- FODM ----
+fodm.net##div[class="m-ads"]
+fodm.net###content_box_60090
+fodm.net###content_box_72890_out
+fodm.net###forum_btn
+
+! ---- pufei ----
+pufei.net##a[id="down_fixed_link"]
+pufei.net##a[id="down_app"]
+
+! ---- cmdy5 ----
+cmdy5.com##.waptbplay
+
+! ---- 6vhao / 66s ----
+66s.cc##div[id="jm_DIV_rrichrightB"]
+
+! ---- 一个看电视剧的网站 ----
+yueyuju.com##.tp_reccomend_banner
+
+! ---- 第一会所 ----
+sis001.com###ad_text
+
+! ---- 草榴社区 ----
+t66y.com##div[class^="tpc_icon"]
+t66y.com##div[class^="sptable_do"]
+t66y.com#%#custom:<<<
+(function(){
+  if (typeof window.r2aeadS === 'function') {
+    window.noads = window.r2aeadS;
+    window.r2aeadS = function(){ return; };
+  }
+})();
+>>>
+
+! ---- 各种资源站 ----
+dytt8.net##.ad
+dytt8.net##.ad-content
+ygdy8.net##.ad
+ygdy8.net##.ad-content
+
+! ---- 笔趣阁 / 各类笔趣阁镜像 ----
+m.biqule.com##.con_ad
+biquge.com##.con_ad
+biquge.info##.con_ad
+bqg123.com##.con_ad
+m.biqule.com#%#custom:<<<
+(function(){
+  try {
+    if (window.radm) {
+      window.radm.ad0 = -1;
+      window.radm.ad1 = -1;
+    }
+  } catch(e) {}
+})();
+>>>
+
+! ---- 漫画站 ----
+kaimanhua.com##div[id="js_payChapter"]
+kaimanhua.com##div[class="layui-layer layui-layer-page transparent-bg"]
+kaimanhua.com##div[class="layui-layer-shade"]
+kaimanhua.com##.lock
+manhuatai.com##div[id="js_payChapter"]
+manhuatai.com##div[class="layui-layer layui-layer-page"]
+manhuatai.com##div[class="layui-layer-shade"]
+manhuatai.com##.lock
+manhuatai.com##div[class="scroll-suffix"]
+gufengmh.com##div[class="animated "]
+
+! ---- pixiv ----
+pixiv.net##div iframe[width="728"]
+pixiv.net###root>div>div>div>aside>div:nth-child(3)
+pixiv.net##.ad
+
+! ---- 起点 / 小说站 ----
+qidian.com##.ad
+qidian.com##.ad-wrap
+qidian.com##.recommend-ad
+
+! ---- viidii.info ----
+viidii.info#%#custom:<<<
+(function(){
+  try {
+    if (typeof waittime !== 'undefined') {
+      window.waittime = 29;
+    }
+  } catch(e) {}
+})();
+>>>
+
 
 ! ============================================================
-! 论坛 / 社区 —— 元素隐藏
+! 邮箱
 ! ============================================================
-! 用途：隐藏论坛侧栏广告、底部横幅、浮动广告
-! 示例：
-! forum.example##.sidebar-ad
-! forum.example##.footer-banner
-!
-! 占位符：
-! your-forum.example##.sidebar-ad
-! your-community.example##.floating-ad
 
-! ============================================================
-! 新闻 / 资讯 —— 元素隐藏
-! ============================================================
-! 用途：隐藏新闻站的信息流广告、推荐位、弹窗
-! 示例：
-! news.example##.article-ad
-! news.example##.recommend-box
-!
-! 占位符：
-! your-news-site.example##.article-ad
-! your-news-site.example##.promo-box
+! ---- 新浪邮箱 ----
+mail.sina.com.cn##div[class="connMod"]
+mail.sina.com.cn##div[class="ad1"]
+mail.sina.com.cn##div[class="extendAd"]
 
-! ============================================================
-! 自定义 JS（多行）
-! ============================================================
-! 用途：执行自定义 JavaScript 处理页面广告（如修改全局变量、
-!       动态移除广告元素）。仅从本地规则加载，远程订阅必须用
-!       #%#custom+remote:。
-!
-! 示例：
-! your-site.example#%#custom:<<<
-! (function(){
-!   if (window.adConfig) {
-!     window.adConfig.enabled = false;
-!   }
-! })();
-! >>>
-!
-! 占位符：
-! your-custom-site.example#%#custom:<<<
-! (function(){
-!   // 在此编写你的自定义 JS
-! })();
-! >>>
+! ---- 网易邮箱 ----
+mail.163.com##.ad
+mail.163.com##.ad-area
 
-! ============================================================
-! 自定义
-! ============================================================
-! 在此处添加你自己的元素隐藏 / Scriptlet / custom JS 规则
-!
-! your-site.example##.your-selector
-! your-site.example#%#//scriptlet('set-constant', 'your.flag', 'false')
+! ---- QQ 邮箱 ----
+mail.qq.com##.ad
+mail.qq.com##.ad-content

@@ -41,12 +41,39 @@ sources:
   # ────────────────────────────────────────────
   # ★ 核心安全源（强烈建议保持开启）
   # ────────────────────────────────────────────
+  
+  # Anti-AD —— 国内反诈/黄赌毒核心黑产库
+  # 包含大量电诈网站、钓鱼域名、博彩色情、恶意挖矿等拦截规则。
+  - name: anti_AD
+    type: remote
+    url: https://cdn.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-easylist.txt
+    refresh: 24h
+    enabled: true
+
+  # AdGuard 中文过滤列表 —— 基础净化
+  - name: AdGuard_Chinese
+    type: remote
+    url: https://filters.adtidy.org/extension/ublock/filters/224.txt
+    refresh: 24h
+    enabled: true
+
+  # ────────────────────────────────────────────
+  # 可选源（按需开启）
+  # ────────────────────────────────────────────
+  
+  # EasyList —— 国际通用广告过滤（无需翻墙时使用）
+  - name: EasyList
+    type: remote
+    url: https://easylist.to/easylist/easylist.txt
+    refresh: 24h
+    enabled: false
+
   # AdGuard Base —— 国际通用广告与追踪过滤
   - name: AdGuard_Base
     type: remote
     url: https://filters.adtidy.org/extension/ublock/filters/2.txt
     refresh: 24h
-    enabled: true
+    enabled: false
 
   # ────────────────────────────────────────────
   # 示例——添加你自己的安全/过滤源

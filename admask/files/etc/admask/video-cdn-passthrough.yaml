@@ -84,5 +84,61 @@ hosts:
   # 结论：整体直通——保留播放功能，放弃广告过滤。
   - .youku.com
 
-  # 优酷图片 CDN
-  - .ykimg.com
+  # 爱奇艺图片 CDN（Certificate Pinning）
+  # 不直通 → 封面/缩略图裂图 + 日志刷屏
+  - .iqiyipic.com
+  
+  # ─────────────────────────────────────────────
+  # 证书域名不匹配的 SDK 域名
+  # ─────────────────────────────────────────────
+  #
+  # 背景（2026-10-14 观测）：
+  #   这些域名 CNAME 到七牛 CDN，上游返回 *.xycdn.com 通配证书。
+  #   客户端 SDK 用宽松 TLS 校验能工作，但 AdMask 严格校验会拒绝。
+  #   直通后不做 MITM——SDK 恢复正常，AdMask 也不再刷日志。
+  #
+  # 代价：这些域名上的广告不过滤（实际影响小——是 SDK 上报/P2P）。
+  - .qiezibenpao.com
+  - .xinqiucc.com
+  - .kuiniuca.com
+  
+  # 芒果TV（Pinning + 日志刷屏）
+  - .hitv.com
+
+  # 微软 Pinning 服务
+  - .wns.windows.com
+  - .login.live.com
+  - .ecs.office.com
+  - .mobile.events.data.microsoft.com
+  - .continuum.dds.microsoft.com
+
+  # 联想服务（反复 unexpected EOF）
+  - .lenovomm.com
+  - .lenovo.com.cn
+  - .lenovomm.cn
+  - .ldc.lenovo.com.cn
+  - .ldc-fast.lenovo.com.cn
+
+  # 其他反复 EOF 的
+  - .applicationinsights.azure.cn
+  - .deepseek.com
+  - .volces.com
+  
+  # ===== 补充：GitHub / Apple / Xbox / Steam =====
+  
+  # GitHub 内容分发链路（解决 GitHub 打不开的核心补充）
+  - .github.com
+  - .githubusercontent.com
+  - .githubassets.com
+
+  # Apple 强证书固定服务
+  - gspe1-ssl.ls.apple.com
+  - gs-loc.apple.com
+  - gs-loc-cn.apple.com
+  - .smoot.apple.com
+
+  # Xbox Live
+  - .xboxlive.com
+
+  # Steam 社区（按需）
+  - steamcommunity.com

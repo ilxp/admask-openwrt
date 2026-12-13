@@ -1,73 +1,147 @@
-# AdMask 站点广告检测规则
+# AdMask HLS / DASH 站点规则
 #
 # 字段说明：
-#   - domain:          站点域名（自动匹配子域，如 www.video-site-a.example 匹配 video-site-a.example）
-#   - ad_paths:        广告分片的路径关键词（作为强特征，命中即判定）
-#   - ad_hosts:        广告分片的域名（作为强特征，命中即判定）
-#   - score_threshold: 覆盖默认阈值 4（可选）
-#   - enabled:         是否启用
-#
-# AdMask HLS 站点规则
-#
-# 匹配规则：hostname == domain 或 hostname 是 domain 的子域
-# 评分阈值：默认 4 分
-#
-# 字段说明：
-#   domain          - 站点主域名（必填）
-#   ad_paths        - 广告路径关键词，命中 +10 分
-#   ad_hosts        - 广告域名，命中 +10 分
+#   domain          - 站点主域名（自动匹配子域，如 www.iqiyi.com 匹配 iqiyi.com）
+#   ad_paths        - 广告分片的路径关键词（命中 +10 分）
+#   ad_hosts        - 广告分片的域名（命中 +10 分）
 #   score_threshold - 判定阈值，默认 4
 #   tiny_duration   - 绝对过短阈值（秒），默认 3.0
 #   enabled         - 是否启用，缺省 true
 
 sites:
   # ============================================
-  # 示例视频站 A
+  # 爱奇艺
   # ============================================
-  - domain: video-site-a.example
+  - domain: iqiyi.com
     ad_paths:
       - /ad/
       - /ads/
+      - /advert
       - /preroll/
       - /midroll/
     ad_hosts:
-      - ad.video-site-a.example
-      - api.ad.video-site-a.example
+      - ad.iqiyi.com
+      - cupid.iqiyi.com
+      - ads.iqiyi.com
     score_threshold: 6
     tiny_duration: 2.5
     enabled: true
 
   # ============================================
-  # 示例视频站 B
+  # 腾讯视频
   # ============================================
-  - domain: video-site-b.example
+  - domain: qq.com
+    ad_paths:
+      - /ad/
+      - /ads/
+      - /advert
+      - /preroll
+    ad_hosts:
+      - ad.qq.com
+      - pgdt.gtimg.com
+      - panshi.gtimg.com
+    score_threshold: 6
+    tiny_duration: 2.5
+    enabled: true
+
+  # ============================================
+  # 优酷
+  # ============================================
+  - domain: youku.com
     ad_paths:
       - /ads/
       - /ad/
+      - /advert
     ad_hosts:
-      - ad.video-site-b.example
+      - ad.youku.com
+      - atm.youku.com
+    score_threshold: 5
+    enabled: true
+    # 注意：优酷走Widevine DRM，删除分片会导致播放失败。
+    # 如需启用，请将 score_threshold 调高（如 8）并配合 ad_hosts 精确匹配。
+
+  # ============================================
+  # B站
+  # ============================================
+  - domain: bilibili.com
+    ad_paths:
+      - /ad/
+      - /ads/
+      - /advert
+    ad_hosts:
+      - ad.bilibili.com
+      - cm.bilibili.com
     score_threshold: 5
     enabled: true
 
   # ============================================
-  # 示例视频站 C
+  # 芒果TV
   # ============================================
-  - domain: video-site-c.example
+  - domain: mgtv.com
     ad_paths:
+      - /ads/
       - /ad/
+      - /advert
+      - /preroll/
     ad_hosts:
-      - ad.video-site-c.example
+      - ad.mgtv.com
+      - ads.mgtv.com
+      - da.mgtv.com
+    score_threshold: 6
+    tiny_duration: 2.0
     enabled: true
 
   # ============================================
-  # 示例视频站 D
+  # 搜狐视频
   # ============================================
-  - domain: video-site-d.example
+  - domain: sohu.com
     ad_paths:
+      - /ad/
       - /ads/
-      - /preroll/
+      - /advert
     ad_hosts:
-      - ad.video-site-d.example
-    score_threshold: 6
-    tiny_duration: 2.0
+      - adnet.sohu.com
+      - ads.sohu.com
+    score_threshold: 5
+    enabled: true
+
+  # ============================================
+  # 乐视
+  # ============================================
+  - domain: letv.com
+    ad_paths:
+      - /ad/
+      - /ads/
+      - /advert
+    ad_hosts:
+      - ark.letv.com
+      - pro.letv.com
+    score_threshold: 5
+    enabled: true
+
+  # ============================================
+  # PPTV
+  # ============================================
+  - domain: pptv.com
+    ad_paths:
+      - /ad/
+      - /ads/
+      - /advert
+    ad_hosts:
+      - ads.aplus.pptv.com
+      - de.as.pptv.com
+    score_threshold: 5
+    enabled: true
+
+  # ============================================
+  # 咪咕视频
+  # ============================================
+  - domain: miguvideo.com
+    ad_paths:
+      - /ad/
+      - /ads/
+      - /advert
+    ad_hosts:
+      - stats.migu.cn
+    score_threshold: 5
     enabled: true

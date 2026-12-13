@@ -87,9 +87,17 @@ config firewall 'firewall'
 #	option comment '我的电脑'
 
 # 订阅源
-config source 'AdGuard_Base'
-	option name 'AdGuard_Base'
+config source
+	option name 'AdGuard_Chinese'
 	option type 'remote'
-	option url 'https://filters.adtidy.org/extension/ublock/filters/2.txt'
+	option url 'https://filters.adtidy.org/extension/ublock/filters/224.txt'
 	option refresh '24h'
 	option enabled '1'
+	
+config source
+	option name 'Anti-AD'
+	option type 'remote'
+	option url 'https://cdn.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-easylist.txt'
+	option refresh '24h'
+	option enabled '1'
+	
